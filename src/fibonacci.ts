@@ -1,15 +1,27 @@
-export const computeFibonacciNumber = (position: number, isRecursive: boolean = false): number => {
-    if (isRecursive) return recursiveFibonacci(position);
 
-    let i = 1;
-    let j = 1;
-
-    if (position <= 2) {
-        return 1;
+export const computeFibonacciNumber = (position: number, recursion: boolean = false): number => {
+    let notNullPosition = position;
+    if (notNullPosition === null) {
+        notNullPosition = 1;   
     }
 
+    if (notNullPosition === 0 && !recursion) {
+        return 0;
+    }
+    if (notNullPosition < 0 && !recursion) {
+        return computeNegativeFibonacci(notNullPosition);
+    }
+    if (recursion){
+        return recursiveFibonacci(position)
+    }
+    if (notNullPosition <= 2) {
+        return 1;
+    }
+    let i = 1;
+    let j = 1;
+    
     let currentPosition = 2;
-    while (currentPosition < position) {
+    while (currentPosition < notNullPosition) {
         const temp = i;
         i = j;
         j += temp;
@@ -17,6 +29,21 @@ export const computeFibonacciNumber = (position: number, isRecursive: boolean = 
     }
     return j;
 };
+
+
+const computeNegativeFibonacci = (position: number): number => {
+    if (position >= 0) {
+        throw new Error(`Position must be less than zero! Received: ${position}.`);
+    }
+    const resultIsNegative = position % 2 === 0;
+    const absoluteResult = computeFibonacciNumber(-position);
+    return resultIsNegative ? absoluteResult * -1 : absoluteResult;
+}
+export const computeFibonacciArray = (start: number, endInclusive: number): number[] => {
+    const inputArray = [...Array(endInclusive - start + 1).keys()].map(i => i + start);
+    return inputArray.map(x => computeFibonacciNumber(x));
+}
+
 
 const recursiveFibonacci = (initialPosition: number, left: number = 0, right: number = 1, position?: number): number => {
     const currentPosition = position ?? initialPosition;
@@ -28,3 +55,4 @@ const recursiveFibonacci = (initialPosition: number, left: number = 0, right: nu
         return recursiveFibonacci(initialPosition, right - left, left, currentPosition + 1);
     }
 }
+
